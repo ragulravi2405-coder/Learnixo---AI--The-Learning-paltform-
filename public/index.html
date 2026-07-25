@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnixo | AI-Powered Mini LMS & Course Platform</title>
+  <meta name="description" content="Master skills faster with Learnixo — premium courses, Nixo AI tutor powered by Groq Cloud, and instant AI-generated quizzes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" id="brandBtn">
+        <img src="/logo.png" alt="Learnixo Logo" class="custom-logo-img" />
+        <span class="logo-text">Learn<span>ixo</span></span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#" class="nav-item active" id="navCourses"><i class="fa-solid fa-book-open"></i> Courses</a>
+        <a href="#" class="nav-item" id="myCoursesNav" style="display:none;"><i class="fa-solid fa-layer-group"></i> My Learning</a>
+        <a href="#" class="nav-item" id="adminNav" style="display:none;"><i class="fa-solid fa-sliders"></i> Admin Studio</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Auth Logged Out View -->
+        <div id="authGuestView" class="auth-buttons">
+          <button class="btn btn-outline" id="openLoginBtn"><i class="fa-regular fa-user"></i> Log In</button>
+          <button class="btn btn-primary" id="openRegisterBtn">Register Now</button>
+        </div>
+
+        <!-- Auth Logged In View -->
+        <div id="authUserView" class="user-profile-menu" style="display: none;">
+          <div class="role-badge" id="userRoleBadge">Student</div>
+          <div class="avatar-wrapper" id="profileAvatarBtn" title="Click to view Profile">
+            <img id="userAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Profile" />
+            <div class="avatar-overlay"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
+          <button class="btn-icon" id="logoutBtn" title="Log Out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section (only on courses page) -->
+  <header class="hero-section" id="heroSection">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-pill"><i class="fa-solid fa-sparkles"></i> Powered by Groq AI &amp; Llama 3.3 70B</div>
+        <h1>Master Skills Faster with <span>Learnixo</span> &amp; Nixo AI</h1>
+        <p>Explore premium courses, unlock instant AI tutoring from <strong>Nixo AI</strong>, and test your knowledge with auto-generated AI quizzes.</p>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search Python, React, Web Development..." />
+          <button class="btn btn-primary" id="searchBtn">Search</button>
+        </div>
+      </div>
+      <div class="hero-card-preview">
+        <div class="ai-float-card">
+          <div class="ai-badge"><i class="fa-solid fa-robot"></i> Nixo AI</div>
+          <p>"Ask me anything about your course code or concepts!"</p>
+          <div class="preview-user-query">
+            <span class="dot"></span> "Explain JWT authentication in Learnixo"
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="Students Learning" class="hero-img" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPA CONTAINER ==================== -->
+  <main class="main-container">
+
+    <!-- PAGE 1: Courses Catalog -->
+    <div id="pageCourses" class="spa-page active">
+      <!-- All-Access Subscription Banner -->
+      <div class="subscription-banner">
+        <div class="sub-content">
+          <span class="role-badge" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-crown"></i> LEARNIXO PRO PASS</span>
+          <h2>Unlock ALL Courses with Monthly Pass for <span>₹1,999/month</span></h2>
+          <p>Get unlimited access to Development, AI &amp; ML, UI/UX Design, 24/7 Nixo AI Tutor assistance, and verified certificates.</p>
+        </div>
+        <button class="btn btn-accent" id="subscribePassBtn"><i class="fa-solid fa-bolt"></i> Subscribe ₹1,999 / Month</button>
+      </div>
+
+      <!-- Section Header -->
+      <div class="section-header" id="courses">
+        <div>
+          <h2 class="section-title">Featured Courses</h2>
+          <p class="section-subtitle">Choose from top-rated industry masterclasses</p>
+        </div>
+        <div class="category-filters">
+          <button class="filter-chip active" data-category="All">All Courses</button>
+          <button class="filter-chip" data-category="Development">Development</button>
+          <button class="filter-chip" data-category="AI & ML">AI &amp; Data Science</button>
+          <button class="filter-chip" data-category="Design">UI/UX Design</button>
+        </div>
+      </div>
+
+      <!-- Course Grid -->
+      <div class="course-grid" id="courseGrid">
+        <!-- Dynamically Rendered -->
+      </div>
+    </div>
+
+    <!-- PAGE 2: My Learning Dashboard -->
+    <div id="pageDashboard" class="spa-page" style="display: none;">
+      <div class="dashboard-header">
+        <h2><i class="fa-solid fa-graduation-cap"></i> My Learning Dashboard</h2>
+        <p>Track your enrolled courses and subscription status</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3><i class="fa-solid fa-book-bookmark"></i> My Enrolled Courses (<span id="enrolledCount">0</span>)</h3>
+          <div id="enrolledCoursesGrid" class="course-grid" style="margin-top:16px;"></div>
+        </div>
+        <div class="card">
+          <h3><i class="fa-solid fa-id-card"></i> My Profile &amp; Subscription</h3>
+          <div class="profile-card-details">
+            <img id="dashAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Avatar" class="dash-avatar" />
+            <h4 id="dashUserName">Student Name</h4>
+            <p id="dashUserEmail" style="color:var(--text-muted); font-size:0.85rem;">student@learnixo.com</p>
+            <div id="subStatusBadge" class="hero-pill" style="margin-top:10px;"><i class="fa-solid fa-circle-check"></i> Standard Plan</div>
+            <button class="btn btn-outline" style="margin-top:14px; width:100%;" onclick="document.getElementById('avatarFileInput').click()"><i class="fa-solid fa-camera"></i> Change Profile Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: Admin Studio -->
+    <div id="pageAdmin" class="spa-page" style="display: none;">
+      <div class="admin-header">
+        <h2><i class="fa-solid fa-shield-halved"></i> Admin Control &amp; Income Studio</h2>
+        <p>Instructor verification, earnings analytics, course publishing &amp; Groq AI tools</p>
+      </div>
+
+      <!-- Admin Earning Analytics -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#e0e7ff; color:var(--primary);"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+          <div>
+            <div class="stat-val" id="adminTotalIncome">₹0</div>
+            <div class="stat-lbl">Total Course Revenue</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dcfce7; color:var(--success);"><i class="fa-solid fa-user-check"></i></div>
+          <div>
+            <div class="stat-val" id="adminVerificationState">Pending</div>
+            <div class="stat-lbl">Degree &amp; Education Status</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef3c7; color:#b45309;"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div class="stat-val" id="adminTotalStudents">0</div>
+            <div class="stat-lbl">Total Students</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fce7f3; color:#9d174d;"><i class="fa-solid fa-book"></i></div>
+          <div>
+            <div class="stat-val" id="adminTotalCourses">0</div>
+            <div class="stat-lbl">Total Courses</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-grid" style="margin-top:24px;">
+        <!-- Instructor Verification Card -->
+        <div class="card admin-card">
+          <h3><i class="fa-solid fa-user-graduate"></i> Instructor Verification &amp; Degree Upload</h3>
+          <form id="verifyAdminForm">
+            <div class="form-group">
+              <label>Highest Qualification / Degree</label>
+              <input type="text" id="adminDegree" placeholder="e.g. B.Tech Computer Science &amp; Engineering" required />
+            </div>
+            <div class="form-group">
+              <label>Institution / University Name</label>
+              <input type="text" id="adminInstitution" placeholder="e.g. Anna University" required />
+            </div>
+            <div class="form-group">
+              <label>Upload Degree Certificate Image</label>
+              <input type="file" id="adminDegreeFileInput" accept="image/*" />
+            </div>
+            <button type="submit" class="btn btn-outline full-width"><i class="fa-solid fa-file-shield"></i> Submit Verification</button>
+          </form>
+        </div>
+
+        <!-- Create Course Form -->
+        <div class="card admin-card">
+          <h3><i class="fa-solid fa-plus-circle"></i> Create New Course</h3>
+          <form id="createCourseForm">
+            <div class="form-group">
+              <label>Course Title</label>
+              <input type="text" id="courseTitle" placeholder="e.g. Master React &amp; Node.js MERN Stack" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="courseCategory">
+                <option value="Development">Development</option>
+                <option value="AI & ML">AI &amp; ML</option>
+                <option value="Design">Design</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Price (₹ INR)</label>
+              <input type="number" id="coursePrice" placeholder="999" required />
+            </div>
+            <div class="form-group">
+              <label><i class="fa-solid fa-cloud-arrow-up"></i> Upload Course Thumbnail</label>
+              <input type="file" id="thumbnailFileInput" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="courseDescription" rows="3" placeholder="Course overview and syllabus..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width"><i class="fa-solid fa-paper-plane"></i> Publish Course</button>
+          </form>
+        </div>
+
+        <!-- AI Quiz Generator Tool -->
+        <div class="card admin-card highlight-card">
+          <div class="ai-badge-header">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Nixo AI Quiz Generator
+          </div>
+          <p>Generate 5 Multiple Choice Questions instantly using Groq Cloud Llama 3.3 70B JSON mode.</p>
+          <div class="form-group">
+            <label>Select Target Course</label>
+            <select id="aiQuizCourseSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>Quiz Topic / Subject</label>
+            <input type="text" id="aiQuizTopic" placeholder="e.g. Express Middleware &amp; JWT Security" />
+          </div>
+          <button class="btn btn-accent full-width" id="generateQuizBtn">
+            <i class="fa-solid fa-robot"></i> Generate 5 MCQs via Nixo AI
+          </button>
+          <div id="aiQuizOutput" class="ai-quiz-results" style="display:none;"></div>
+        </div>
+
+        <!-- Admin Published Courses List -->
+        <div class="card admin-card">
+          <h3><i class="fa-solid fa-list"></i> Published Courses</h3>
+          <div id="adminCoursesList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: Course Learning Page (single course) -->
+    <div id="pageLearn" class="spa-page" style="display: none;">
+      <div id="learnPageContent">
+        <!-- Dynamically injected -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Course Preview Modal -->
+  <div class="modal-backdrop" id="courseModal">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" id="closeCourseModal">&times;</button>
+      <div id="courseModalBody">
+        <!-- Content dynamically injected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login / Register) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" id="closeAuthModal">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLoginBtn">Log In</button>
+        <button class="auth-tab" id="tabRegisterBtn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h3>Welcome Back to Learnixo</h3>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="student@learnixo.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Log In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <h3>Create Your Account</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Rahul Sharma" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="student@learnixo.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="regRole">
+            <option value="student">Student</option>
+            <option value="admin">Admin / Instructor</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Register Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" id="closeProfileModal">&times;</button>
+      <div class="profile-modal-inner">
+        <div style="text-align:center; margin-bottom:20px;">
+          <div style="position:relative; display:inline-block; cursor:pointer;" onclick="document.getElementById('avatarFileInput').click()">
+            <img id="profileModalAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Profile" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);" />
+            <div style="position:absolute;bottom:0;right:0;background:var(--primary);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;"><i class="fa-solid fa-camera"></i></div>
+          </div>
+          <h3 id="profileModalName" style="margin-top:10px; font-size:1.2rem;">User Name</h3>
+          <p id="profileModalEmail" style="color:var(--text-muted); font-size:0.85rem; margin-top:2px;">email@learnixo.com</p>
+          <span id="profileModalRole" class="role-badge" style="margin-top:6px; display:inline-block;">Student</span>
+        </div>
+
+        <div style="background:var(--bg-surface); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
+          <h4 style="margin-bottom:12px; font-size:0.9rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-chart-bar"></i> My Activity</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div style="text-align:center; background:var(--bg-card); border-radius:var(--radius-sm); padding:12px;">
+              <div style="font-size:1.5rem; font-weight:800; color:var(--primary);" id="profileCoursesCount">0</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Enrolled Courses</div>
+            </div>
+            <div style="text-align:center; background:var(--bg-card); border-radius:var(--radius-sm); padding:12px;">
+              <div style="font-size:1.5rem; font-weight:800; color:var(--success);" id="profileSubStatus">Free</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Subscription</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-direction:column;">
+          <button class="btn btn-primary full-width" id="profileGoToDashboardBtn"><i class="fa-solid fa-graduation-cap"></i> Go to My Learning</button>
+          <button class="btn btn-outline full-width" id="profileChangePhotoBtn"><i class="fa-solid fa-camera"></i> Change Profile Photo</button>
+          <button class="btn btn-outline full-width" id="profileLogoutFromModalBtn" style="color:var(--danger); border-color:var(--danger);"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919514701296?text=Hi%20Rahul,%20I%20have%20a%20query%20about%20Learnixo%20courses!" target="_blank" class="whatsapp-fab" title="Chat on WhatsApp with Owner">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Nixo AI Floating Assistant Widget -->
+  <div class="ai-widget-wrapper">
+    <button class="ai-fab" id="aiFabBtn">
+      <div class="fab-pulse"></div>
+      <i class="fa-solid fa-robot"></i>
+      <span>Nixo AI</span>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow" style="display: none;">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <div class="ai-avatar"><i class="fa-solid fa-sparkles"></i></div>
+          <div>
+            <h4>Nixo AI Tutor</h4>
+            <span class="online-indicator">Online &bull; Groq Llama 3.3 70B</span>
+          </div>
+        </div>
+        <button class="chat-close" id="closeAiChat">&times;</button>
+      </div>
+
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="chat-bubble bot">
+          Hello! I am <strong>Nixo AI</strong> 🤖 your Learnixo course assistant. How can I help you clear your doubts today?
+        </div>
+      </div>
+
+      <form id="aiChatForm" class="ai-chat-input-area">
+        <input type="text" id="aiChatInput" placeholder="Ask Nixo AI about lessons or code..." autocomplete="off" required />
+        <button type="submit" class="btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <img src="/logo.png" alt="Learnixo Logo" class="custom-logo-img" />
+            <span class="logo-text">Learn<span>ixo</span></span>
+          </a>
+          <p>AI-Powered Mini LMS &amp; Course Selling Platform built with Node.js, Express, MongoDB Atlas, and Groq Cloud.</p>
+        </div>
+
+        <div class="footer-contact">
+          <h4><i class="fa-solid fa-headset"></i> Customer Support &amp; Contact</h4>
+          <p><strong>Owner:</strong> Rahul R</p>
+          <p><strong>Email:</strong> <a href="mailto:rahul.r.devop@gmail.com">rahul.r.devop@gmail.com</a></p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919514701296">+91 9514701296</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Learnixo. All rights reserved. Designed &amp; Developed by <strong>Rahul R</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
