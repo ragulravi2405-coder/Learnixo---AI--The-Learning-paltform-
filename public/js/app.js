@@ -688,6 +688,11 @@ function setupEventListeners() {
     switchPage('pageAdmin');
     updateAdminStats();
   };
+  // Hamburger menu toggle for mobile
+  document.getElementById('navHamburger').onclick = () => {
+    const nav = document.querySelector('.nav-links');
+    nav.classList.toggle('open');
+  };
 
   // ── Profile Avatar Click → Profile Modal ────────────────────────
   document.getElementById('profileAvatarBtn').onclick = () => openProfileModal();

@@ -1,0 +1,82 @@
+/* Mobile Responsive Styles */
+
+/* Hamburger menu icon - hidden on desktop */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* Mobile navigation links - hidden by default on small screens */
+@media (max-width: 768px) {
+  /* Show hamburger */
+  .hamburger {
+    display: block;
+  }
+  /* Stack nav container items */
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px; /* height of navbar */
+    right: 0;
+    background: var(--bg-surface);
+    width: 240px;
+    padding: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 0.75rem 1.5rem;
+    width: 100%;
+  }
+  .nav-actions {
+    display: none; /* hide auth buttons in header, they'll appear inside drawer */
+  }
+  /* Adjust hero section layout */
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+  }
+  .hero-content, .hero-card-preview {
+    width: 100%;
+  }
+  .hero-card-preview {
+    margin-top: 2rem;
+  }
+  .course-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 1rem;
+  }
+  /* Tablet breakpoints */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .course-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+  @media (min-width: 1025px) {
+    .course-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+  /* Dashboard sidebar becomes collapsible (if any) */
+  .dashboard-grid {
+    display: block;
+  }
+}
+
+/* Ensure no horizontal overflow */
+body {
+  overflow-x: hidden;
+}
